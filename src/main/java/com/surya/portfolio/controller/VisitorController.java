@@ -22,6 +22,10 @@ public class VisitorController {
     private final VisitorService visitorService;
     
     @GetMapping
+    public ResponseEntity<?> getCount() {
+    long count = visitorService.trackAndGet();  
+    return ResponseEntity.ok(Map.of("count", count));
+}
         @PostMapping
         public ResponseEntity<?> track() {
         long count = visitorService.trackAndGet();
